@@ -1,0 +1,165 @@
+<section class="px-6 pt-32 md:px-10 md:pt-40">
+  <div class="mx-auto max-w-[1600px]">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="mb-16 text-[11px] tracking-[0.2em] uppercase text-ink-quiet md:mb-24">
+        <a class="link-underline" href="{{ routes.collections_url }}/all">{{ 'general.nav.objects' | t }}</a>
+        {%- assign size_tag = '' -%}
+        {%- for tag in product.tags -%}
+          {%- assign lower_tag = tag | downcase -%}
+          {%- if lower_tag == 'small' or lower_tag == 'medium' or lower_tag == 'large' or lower_tag == 'light' -%}
+            {%- assign size_tag = tag -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if size_tag != blank -%}
+          <span class="mx-3">/</span>
+          <a class="link-underline" href="{{ routes.collections_url }}/all?filter.p.tag={{ size_tag | url_encode }}">{{ size_tag }} objects</a>
+        {%- endif -%}
+        {%- if product.metafields.custom.number != blank -%}
+          <span class="mx-3">/</span>
+          <span>N° {{ product.metafields.custom.number }}</span>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="grid grid-cols-12 gap-6 md:gap-16">
+      <div class="col-span-12 md:col-span-8">
+        {%- for media in product.media -%}
+          <figure {% if forloop.index > 1 %}class="mt-10 md:mt-16"{% endif %}>
+            <img
+              src="{{ media | image_url: width: 1600 }}"
+              alt="{{ media.alt | default: product.title | escape }}"
+              class="w-full"
+              {% if forloop.index > 1 %}loading="lazy"{% endif %}
+              width="1600"
+              {%- if media.aspect_ratio and media.aspect_ratio > 0 -%}height="{{ 1600 | divided_by: media.aspect_ratio | round }}"{%- endif -%}
+            >
+            {%- if media.alt contains 'detail' -%}
+              <figcaption class="mt-4 text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.detail_caption' | t }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- else -%}
+          <figure>
+            <img src="{{ 'product-main.jpg' | asset_url }}" alt="{{ product.title | escape }}" class="w-full">
+          </figure>
+        {%- endfor -%}
+      </div>
+
+      <aside class="col-span-12 md:col-span-4">
+        <div class="@container md:sticky md:top-32">
+          {%- if product.metafields.custom.number != blank or product.metafields.custom.year != blank -%}
+            <div class="text-[11px] tracking-[0.22em] uppercase text-ink-quiet">
+              {%- if product.metafields.custom.number != blank -%}N° {{ product.metafields.custom.number }}{%- endif -%}
+              {%- if product.metafields.custom.number != blank and product.metafields.custom.year != blank %} · {% endif -%}
+              {%- if product.metafields.custom.year != blank -%}{{ product.metafields.custom.year }}{%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <h1 class="display mt-4 text-5xl leading-[1] text-ink md:text-6xl">{{ product.title }}</h1>
+
+          {%- if product.description != blank -%}
+            <div class="mt-10 text-[15px] leading-[1.75] text-ink-muted rte">{{ product.description }}</div>
+          {%- endif -%}
+
+          <dl class="hairline mt-12 divide-y divide-rule text-[13px]">
+            {%- if product.metafields.shopify.material != blank -%}
+              <div class="flex flex-col gap-1.5 py-4 @[20rem]:grid @[20rem]:grid-cols-[7.5rem_minmax(0,1fr)] @[20rem]:items-baseline @[20rem]:gap-6">
+                <dt class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.details.material' | t }}</dt>
+                <dd class="min-w-0 text-[14px] leading-[1.55] text-ink">{% for material_item in product.metafields.shopify.material.value %}{{ material_item.label }}{% break %}{% endfor %}</dd>
+              </div>
+            {%- endif -%}
+            
+            {%- if product.metafields.custom.dimensions != blank -%}
+              <div class="flex flex-col gap-1.5 py-4 @[20rem]:grid @[20rem]:grid-cols-[7.5rem_minmax(0,1fr)] @[20rem]:items-baseline @[20rem]:gap-6">
+                <dt class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.details.dimensions' | t }}</dt>
+                <dd class="min-w-0 text-[14px] leading-[1.55] text-ink">{{ product.metafields.custom.dimensions }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if product.metafields.custom.firing != blank -%}
+              <div class="flex flex-col gap-1.5 py-4 @[20rem]:grid @[20rem]:grid-cols-[7.5rem_minmax(0,1fr)] @[20rem]:items-baseline @[20rem]:gap-6">
+                <dt class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.details.firing' | t }}</dt>
+                <dd class="min-w-0 text-[14px] leading-[1.55] text-ink">{{ product.metafields.custom.firing }}</dd>
+              </div>
+            {%- endif -%}
+            <div class="flex flex-col gap-1.5 py-4 @[20rem]:grid @[20rem]:grid-cols-[7.5rem_minmax(0,1fr)] @[20rem]:items-baseline @[20rem]:gap-6">
+              <dt class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.details.availability' | t }}</dt>
+              <dd class="min-w-0 text-[14px] leading-[1.55] text-ink">
+                {%- if product.available -%}
+                  {{ 'products.availability.available' | t }}
+                {%- else -%}
+                  {{ 'products.availability.sold' | t }}
+                {%- endif -%}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-12 border-t border-rule pt-8">
+            {% render 'price', product: product %}
+          </div>
+
+          <form
+            action="{{ routes.cart_add_url }}"
+            method="post"
+            enctype="multipart/form-data"
+            data-add-to-cart-form
+            class="mt-8"
+          >
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+            {%- unless product.has_only_default_variant -%}
+              <div class="mb-6 space-y-4">
+                {%- for option in product.options_with_values -%}
+                  <div>
+                    <label class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ option.name }}</label>
+                    <select name="options[{{ option.name | escape }}]" class="mt-2 w-full border border-rule bg-transparent px-4 py-3 text-[14px] text-ink">
+                      {%- for value in option.values -%}
+                        <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+            {%- if product.available -%}
+              <button
+                type="submit"
+                name="add"
+                class="w-full border border-ink bg-ink px-8 py-5 text-[12px] tracking-[0.24em] uppercase text-paper transition-opacity duration-500 hover:opacity-80"
+                data-add-to-cart-button
+              >
+                <span data-add-label>{{ 'products.buttons.add_to_cart' | t }}</span>
+              </button>
+            {%- else -%}
+              <button
+                type="button"
+                disabled
+                class="w-full border border-ink bg-ink px-8 py-5 text-[12px] tracking-[0.24em] uppercase text-paper transition-opacity duration-500 disabled:cursor-not-allowed disabled:opacity-40"
+              >{{ 'products.buttons.unavailable' | t }}</button>
+            {%- endif -%}
+          </form>
+
+          <p class="mt-4 text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ 'products.shipping_note' | t }}</p>
+          {%- if section.settings.footer_note != blank -%}
+            <p class="mt-6 text-[12px] leading-[1.7] text-ink-quiet">{{ section.settings.footer_note }}</p>
+          {%- endif -%}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section-main-product",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "textarea", "id": "footer_note", "label": "Sidebar footer note", "default": "Every object leaves the studio wrapped by hand. Delivery in Europe within two weeks; elsewhere on request." }
+  ]
+}
+{% endschema %}

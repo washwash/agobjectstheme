@@ -1,0 +1,55 @@
+<section class="px-6 pt-40 pb-24 md:px-10 md:pt-56">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="eyebrow">{{ 'general.basket.title' | t }}</div>
+    <h1 class="display mt-6 text-5xl leading-[0.95] text-ink md:text-7xl">
+      {%- if cart.item_count > 0 -%}
+        {{ 'general.basket.count' | t: count: cart.item_count }}
+      {%- else -%}
+        {{ 'general.basket.empty_heading' | t }}
+      {%- endif -%}
+    </h1>
+
+    {%- if cart.item_count == 0 -%}
+      <p class="mt-8 max-w-md text-[15px] leading-[1.75] text-ink-muted">{{ 'general.basket.empty_body' | t }}</p>
+      <a href="{{ routes.collections_url }}/all-objects" class="mt-10 inline-block link-underline text-[12px] tracking-[0.22em] uppercase text-ink">{{ 'general.basket.browse_cta' | t }}</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="mt-16">
+        <ul class="divide-y divide-rule">
+          {%- for item in cart.items -%}
+            <li class="grid grid-cols-[100px_1fr_auto] items-start gap-8 py-10">
+              <a href="{{ item.url }}">
+                {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" style="aspect-ratio:4/5;object-fit:cover" class="w-full">{%- endif -%}
+              </a>
+              <div>
+                <a href="{{ item.url }}" class="display block text-2xl text-ink">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="mt-2 text-[11px] tracking-[0.18em] uppercase text-ink-quiet">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div class="mt-4 flex items-center gap-4">
+                  <label class="sr-only" for="quantity-{{ item.index | plus: 1 }}">{{ 'general.basket.quantity' | t }}</label>
+                  <input id="quantity-{{ item.index | plus: 1 }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}" class="w-16 border border-rule bg-transparent px-3 py-2 text-[14px] tabular-nums">
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="display text-2xl text-ink tabular-nums">{{ item.final_line_price | money }}</div>
+                <a href="{{ item.url_to_remove }}" class="mt-4 inline-block text-[11px] tracking-[0.18em] uppercase text-ink-quiet hover:text-ink">{{ 'general.basket.remove' | t }}</a>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="mt-16 flex flex-col items-end gap-6">
+          <div class="flex items-baseline gap-8">
+            <span class="eyebrow">{{ 'general.basket.subtotal' | t }}</span>
+            <span class="display text-3xl text-ink tabular-nums">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="text-[11px] tracking-[0.18em] uppercase text-ink-quiet">{{ 'general.basket.shipping_calc' | t }}</p>
+          <div class="flex gap-4">
+            <button type="submit" name="update" class="border border-ink px-8 py-4 text-[12px] tracking-[0.22em] uppercase text-ink hover:bg-ink hover:text-paper transition">{{ 'general.basket.update' | t }}</button>
+            <button type="submit" name="checkout" class="border border-ink bg-ink px-8 py-4 text-[12px] tracking-[0.22em] uppercase text-paper hover:opacity-80 transition">{{ 'general.basket.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>

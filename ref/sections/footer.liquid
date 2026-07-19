@@ -1,0 +1,102 @@
+<footer class="mt-32 px-6 pt-20 pb-10 md:px-10 md:pt-28 text-white" style="background-color: var(--footer-bg, #21201D);">
+  <div class="mx-auto grid max-w-[1600px] gap-16 md:grid-cols-12">
+    <div class="md:col-span-6">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" class="h-10 w-auto md:h-12">
+      {%- else -%}
+        <img src="{{ 'logo-light.svg' | asset_url }}" alt="{{ shop.name }}" class="h-10 w-auto md:h-12">
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="mt-8 max-w-md text-[15px] leading-[1.75] text-white/75">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+      <ul class="mt-8 flex items-center gap-5 text-white/80">
+        {%- if section.settings.instagram_url != blank -%}
+          <li><a href="{{ section.settings.instagram_url }}" target="_blank" rel="noreferrer" aria-label="Instagram" class="inline-flex transition-opacity duration-500 hover:opacity-60">{% render 'icon-instagram' %}</a></li>
+        {%- endif -%}
+        {%- if section.settings.pinterest_url != blank -%}
+          <li><a href="{{ section.settings.pinterest_url }}" target="_blank" rel="noreferrer" aria-label="Pinterest" class="inline-flex transition-opacity duration-500 hover:opacity-60">{% render 'icon-pinterest' %}</a></li>
+        {%- endif -%}
+        {%- if section.settings.contact_email != blank -%}
+          <li><a href="mailto:{{ section.settings.contact_email }}" aria-label="{{ 'general.footer.email_studio' | t }}" class="inline-flex transition-opacity duration-500 hover:opacity-60">{% render 'icon-mail' %}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- comment -%} Column 1: Visit (free-text lines) {%- endcomment -%}
+    {%- if section.settings.col1_heading != blank or section.settings.col1_lines != blank -%}
+      <div class="md:col-span-2">
+        {%- if section.settings.col1_heading != blank -%}
+          <div class="eyebrow mb-5 text-white/60">{{ section.settings.col1_heading }}</div>
+        {%- endif -%}
+        <ul class="space-y-2 text-[14px] text-white">
+          {%- assign lines1 = section.settings.col1_lines | newline_to_br | split: '<br />' -%}
+          {%- for line in lines1 -%}
+            {%- assign trimmed = line | strip -%}
+            {%- if trimmed != blank -%}<li>{{ trimmed }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Column 2: Index (menu) {%- endcomment -%}
+    {%- if section.settings.col2_menu != blank or section.settings.col2_heading != blank -%}
+      <div class="md:col-span-2">
+        {%- if section.settings.col2_heading != blank -%}
+          <div class="eyebrow mb-5 text-white/60">{{ section.settings.col2_heading }}</div>
+        {%- endif -%}
+        <ul class="space-y-2 text-[14px] text-white">
+          {%- for link in section.settings.col2_menu.links -%}
+            <li><a href="{{ link.url }}" class="transition-opacity duration-500 hover:opacity-70">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Column 3: Info (menu) {%- endcomment -%}
+    {%- if section.settings.col3_menu != blank or section.settings.col3_heading != blank -%}
+      <div class="md:col-span-2">
+        {%- if section.settings.col3_heading != blank -%}
+          <div class="eyebrow mb-5 text-white/60">{{ section.settings.col3_heading }}</div>
+        {%- endif -%}
+        <ul class="space-y-2 text-[14px] text-white">
+          {%- for link in section.settings.col3_menu.links -%}
+            <li><a href="{{ link.url }}" class="transition-opacity duration-500 hover:opacity-70">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="mx-auto mt-24 flex max-w-[1600px] flex-col justify-between gap-3 border-t border-white/20 pt-6 text-[12px] tracking-[0.14em] uppercase text-white/60 md:flex-row">
+    <div>© {{ 'now' | date: '%Y' }} {{ shop.name }}</div>
+    {%- if section.settings.footer_note != blank -%}
+      <div>{{ section.settings.footer_note }}</div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Footer logo" },
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Contemporary ceramic objects, hand-built in small quantities from black and grey stoneware. Made slowly in Amsterdam." },
+    { "type": "header", "content": "Social" },
+    { "type": "text", "id": "instagram_url", "label": "Instagram URL", "default": "https://instagram.com" },
+    { "type": "text", "id": "pinterest_url", "label": "Pinterest URL", "default": "https://pinterest.com" },
+    { "type": "text", "id": "contact_email", "label": "Contact email", "default": "studio@agobjects.nl" },
+    { "type": "header", "content": "Column 1 (free text)" },
+    { "type": "text", "id": "col1_heading", "label": "Heading", "default": "Visit" },
+    { "type": "textarea", "id": "col1_lines", "label": "Lines (one per line)", "default": "By appointment\nAmsterdam, NL" },
+    { "type": "header", "content": "Column 2 (menu)" },
+    { "type": "text", "id": "col2_heading", "label": "Heading", "default": "Index" },
+    { "type": "link_list", "id": "col2_menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Column 3 (menu)" },
+    { "type": "text", "id": "col3_heading", "label": "Heading", "default": "Info" },
+    { "type": "link_list", "id": "col3_menu", "label": "Menu", "default": "footer" },
+    { "type": "header", "content": "Bottom" },
+    { "type": "text", "id": "footer_note", "label": "Bottom-right note", "default": "Made slowly. Shipped worldwide." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- assign og_title = page_title -%}
+{%- assign og_url = canonical_url -%}
+{%- assign og_type = 'website' -%}
+{%- if request.page_type == 'product' -%}
+  {%- assign og_type = 'product' -%}
+  {%- if product.featured_media -%}
+    {%- assign og_image = product.featured_media | image_url: width: 1200 -%}
+  {%- endif -%}
+{%- elsif request.page_type == 'article' -%}
+  {%- assign og_type = 'article' -%}
+{%- endif -%}
+
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:url" content="{{ og_url }}">
+{%- if page_description -%}
+  <meta property="og:description" content="{{ page_description | escape }}">
+{%- endif -%}
+{%- if og_image -%}
+  <meta property="og:image" content="{{ og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- else -%}
+  <meta name="twitter:card" content="summary">
+{%- endif -%}
+<meta name="twitter:title" content="{{ og_title | escape }}">
+{%- if page_description -%}
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+{%- endif -%}

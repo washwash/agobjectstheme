@@ -1,0 +1,117 @@
+<section class="px-6 pt-40 md:px-10 md:pt-56">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="grid grid-cols-12 items-end gap-6 md:gap-10">
+      <div class="col-span-12 md:col-span-7">
+        <div class="eyebrow">{{ section.settings.eyebrow_prefix | default: 'The Catalogue' }} · {{ collection.products_count }} {% if collection.products_count == 1 %}{{ 'collections.object_singular' | t }}{% else %}{{ 'collections.object_plural' | t }}{% endif %}</div>
+        <h1 class="display mt-6 text-6xl leading-[0.95] text-ink md:text-[8rem]">
+          {{ section.settings.title_first | default: collection.title }},<br>
+          <em class="italic text-ink-quiet">{{ section.settings.title_second | default: 'quietly.' }}</em>
+        </h1>
+      </div>
+      <div class="col-span-12 md:col-span-4 md:col-start-9">
+        {%- if section.settings.description != blank -%}
+          <p class="max-w-md text-[15px] leading-[1.75] text-ink-muted">{{ section.settings.description }}</p>
+        {%- elsif collection.description != blank -%}
+          <p class="max-w-md text-[15px] leading-[1.75] text-ink-muted">{{ collection.description }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_filter -%}
+      <div class="mt-16 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-b border-rule py-5 md:mt-24">
+        {%- assign has_active = false -%}
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.values -%}
+            {%- if value.active -%}{%- assign has_active = true -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+
+        <a href="{{ collection.url }}" class="group inline-flex items-baseline gap-2 text-[12px] tracking-[0.22em] uppercase transition-colors {% unless has_active %}text-ink{% else %}text-ink-quiet hover:text-ink{% endunless %}" aria-pressed="{% unless has_active %}true{% else %}false{% endunless %}">
+          <span class="inline-block h-[6px] w-[6px] rounded-full transition-colors {% unless has_active %}bg-ink{% else %}bg-transparent{% endunless %}"></span>
+          {{ 'collections.filter.all' | t }}
+          <span class="tabular-nums text-ink-quiet">({%- if collection.all_products_count < 10 -%}0{%- endif -%}{{ collection.all_products_count }})</span>
+        </a>
+
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- for value in filter.values -%}
+              {%- assign is_active = value.active -%}
+              <a href="{% if is_active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}" class="group inline-flex items-baseline gap-2 text-[12px] tracking-[0.22em] uppercase transition-colors {% if is_active %}text-ink{% else %}text-ink-quiet hover:text-ink{% endif %}" aria-pressed="{{ is_active }}">
+                <span class="inline-block h-[6px] w-[6px] rounded-full transition-colors {% if is_active %}bg-ink{% else %}bg-transparent{% endif %}"></span>
+                {{ value.label }}
+                <span class="tabular-nums text-ink-quiet">({%- if value.count < 10 -%}0{%- endif -%}{{ value.count }})</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="px-6 pt-16 pb-24 md:px-10 md:pt-24 md:pb-40">
+  <div class="mx-auto max-w-[1600px]">
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size > 0 -%}
+        {%- if section.settings.staggered_layout -%}
+          <ul class="grid grid-cols-12 gap-x-6 gap-y-24 md:gap-x-10 md:gap-y-40">
+            {%- for product in collection.products -%}
+              {%- assign pos = forloop.index0 | modulo: 6 -%}
+              {%- assign span = 'col-span-12 md:col-span-4' -%}
+              {%- assign mt = '0' -%}
+              {%- assign aspect = '4/5' -%}
+              {%- if pos == 0 -%}{%- assign span = 'col-span-12 md:col-span-5' -%}{%- assign aspect = '4/5' -%}
+              {%- elsif pos == 1 -%}{%- assign span = 'col-span-12 md:col-span-4 md:col-start-8' -%}{%- assign mt = '6rem' -%}{%- assign aspect = '5/4' -%}
+              {%- elsif pos == 2 -%}{%- assign span = 'col-span-12 md:col-span-6 md:col-start-4' -%}{%- assign mt = '3rem' -%}{%- assign aspect = '5/4' -%}
+              {%- elsif pos == 3 -%}{%- assign span = 'col-span-12 md:col-span-5' -%}{%- assign aspect = '4/5' -%}
+              {%- elsif pos == 4 -%}{%- assign span = 'col-span-12 md:col-span-4 md:col-start-8' -%}{%- assign mt = '6rem' -%}{%- assign aspect = '5/4' -%}
+              {%- elsif pos == 5 -%}{%- assign span = 'col-span-12 md:col-span-6 md:col-start-4' -%}{%- assign mt = '3rem' -%}{%- assign aspect = '5/4' -%}
+              {%- endif -%}
+              <li class="{{ span }}" style="margin-top: {{ mt }};">
+                {% render 'product-card', product: product, aspect: aspect %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <ul class="grid grid-cols-12 gap-x-6 gap-y-24 md:gap-x-10 md:gap-y-32">
+            {%- for product in collection.products -%}
+              <li class="col-span-12 md:col-span-6 lg:col-span-4">
+                {% render 'product-card', product: product, aspect: '4/5' %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- else -%}
+        <div class="py-24 text-center">
+          <p class="text-[15px] leading-[1.75] text-ink-muted">{{ 'collections.empty' | t }}</p>
+          <p class="mt-6 text-[11px] tracking-[0.22em] uppercase text-ink-quiet">
+            {{ 'collections.debug_prefix' | t }}: {{ collection.handle | default: 'none' }} · {{ collection.products_count }} / {{ collection.all_products_count }}
+          </p>
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="mt-24 flex items-center justify-center gap-6 text-[12px] tracking-[0.22em] uppercase text-ink-quiet" aria-label="{{ 'general.pagination.label' | t }}">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="link-underline text-ink">{{ 'general.pagination.previous' | t }}</a>{%- endif -%}
+          <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="link-underline text-ink">{{ 'general.pagination.next' | t }}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow_prefix", "label": "Eyebrow prefix", "default": "The Catalogue" },
+    { "type": "text", "id": "title_first", "label": "Title (first line, before comma)", "info": "Defaults to collection title" },
+    { "type": "text", "id": "title_second", "label": "Title (second line, italic)", "default": "quietly." },
+    { "type": "textarea", "id": "description", "label": "Description override", "info": "Defaults to collection description" },
+    { "type": "checkbox", "id": "show_filter", "label": "Show filter bar", "default": true },
+    { "type": "checkbox", "id": "staggered_layout", "label": "Use staggered magazine layout", "default": true, "info": "Turn off for a plain uniform grid" },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 6, "max": 48, "step": 6, "default": 24 }
+  ]
+}
+{% endschema %}

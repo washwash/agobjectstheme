@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_paper | default: '#F3EFE7' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <title>{% if request.page_type == 'index' %}{{ shop.name }} — {{ 'general.tagline' | t }}{% else %}{{ page_title }} — {{ shop.name }}{% endif %}</title>
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}" type="image/{{ settings.favicon.format }}">
+  {%- else -%}
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+  {%- endif -%}
+
+  <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'nanum-400-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {%- if template == 'index' and settings.home_hero_image != blank -%}
+    <link rel="preload" as="image" href="{{ settings.home_hero_image | image_url: width: 1920 }}">
+  {%- endif -%}
+
+  {% render 'font-face' %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      {%- if settings.color_paper != blank %} --paper: {{ settings.color_paper }};{% endif %}
+      {%- if settings.color_ink != blank %} --ink: {{ settings.color_ink }};{% endif %}
+      {%- if settings.color_ink_quiet != blank %} --ink-quiet: {{ settings.color_ink_quiet }};{% endif %}
+      {%- if settings.color_ink_muted != blank %} --ink-muted: {{ settings.color_ink_muted }};{% endif %}
+      {%- if settings.color_rule != blank %} --rule: {{ settings.color_rule }};{% endif %}
+      {%- if settings.color_footer != blank %} --footer-bg: {{ settings.color_footer }};{% else %} --footer-bg: #21201D;{% endif %}
+    }
+  </style>
+
+  {% render 'meta-tags' %}
+
+  <script>window.Shopify = window.Shopify || {}; window.Shopify.routes = { root: {{ routes.root_url | json }} };</script>
+
+  {{ content_for_header }}
+</head>
+<body class="min-h-screen bg-paper text-ink" data-page-type="{{ request.page_type }}">
+  <a href="#MainContent" class="sr-only focus:not-sr-only">{{ 'general.skip_to_content' | t }}</a>
+
+  {% section 'header' %}
+
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+  {% section 'basket-drawer' %}
+
+  <script src="{{ 'cart.js' | asset_url }}" defer></script>
+</body>
+</html>

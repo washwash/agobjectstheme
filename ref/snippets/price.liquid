@@ -1,0 +1,19 @@
+{%- liquid
+  if product == null and variant == null
+    assign target = null
+  else
+    assign target = variant | default: product
+  endif
+-%}
+
+{%- if target != nil -%}
+  <div class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+    {%- if target.compare_at_price and target.compare_at_price > target.price -%}
+      <div class="display text-3xl leading-none text-ink whitespace-nowrap tabular-nums">{{ target.price | money }}</div>
+      <div class="text-[13px] line-through text-ink-quiet tabular-nums">{{ target.compare_at_price | money }}</div>
+    {%- else -%}
+      <div class="display text-3xl leading-none text-ink whitespace-nowrap tabular-nums">{{ target.price | money }}</div>
+    {%- endif -%}
+    <div class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">{{ settings.price_suffix | default: 'Incl. VAT' }}</div>
+  </div>
+{%- endif -%}

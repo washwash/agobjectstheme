@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow_prefix": "The Catalogue",
+        "title_second": "quietly.",
+        "description": "One catalogue, no drilling down. Filter by scale, or browse everything at once. Each object is unique.",
+        "show_filter": true,
+        "products_per_page": 24
+      }
+    }
+  },
+  "order": ["main"]
+}

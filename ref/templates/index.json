@@ -1,0 +1,54 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "ag.objects — Amsterdam, since 2021",
+        "heading": "<p>Objects made<br><em>slowly.</em></p>",
+        "body": "Contemporary ceramic objects, hand-built in black and grey stoneware. Each piece is unique, considered and made in very small quantities.",
+        "cta_label": "Explore objects",
+        "cta_link": "shopify://collections/all"
+      }
+    },
+    "gallery": {
+      "type": "gallery-editorial",
+      "settings": {
+        "eyebrow": "The Gallery",
+        "heading": "A slow reading of the current work.",
+        "heading_quiet": " Photographs, not products."
+      },
+      "blocks": {
+        "b1": { "type": "figure", "settings": { "caption": "N° 01 · Vessel, Anagama", "col_start": 1, "col_span": 5, "mt_rem": 0 } },
+        "b2": { "type": "figure", "settings": { "caption": "Detail · Ash glaze, oxidation 1240 °C", "col_start": 7, "col_span": 6, "mt_rem": 10 } },
+        "b3": { "type": "figure", "settings": { "caption": "Pair · Small objects", "col_start": 2, "col_span": 6, "mt_rem": 6 } },
+        "b4": { "type": "figure", "settings": { "caption": "Light · Monolith, made to order", "col_start": 9, "col_span": 4, "mt_rem": 13 } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "philosophy": {
+      "type": "philosophy",
+      "settings": {
+        "eyebrow": "Philosophy",
+        "heading": "Every object is intentional.",
+        "heading_quiet": "The work is closer to a long silence than to a decoration. Small imperfections are kept where they belong — as evidence of the hand, the fire and the day of the making."
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Collection 01",
+        "view_link_label": "View the collection"
+      }
+    }
+  },
+  "order": ["hero", "gallery", "philosophy", "featured"]
+}

@@ -1,0 +1,137 @@
+{%- liquid
+  assign is_transparent = false
+  if request.page_type == 'index' and section.settings.transparent_on_index
+    assign is_transparent = true
+  endif
+-%}
+
+<header
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-700 {% if is_transparent %}bg-transparent{% else %}bg-paper/85 backdrop-blur-[2px] border-b border-rule{% endif %}"
+  data-header
+  data-transparent="{{ is_transparent }}"
+>
+  <div class="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6 md:h-20 md:px-10">
+    <a aria-label="{{ shop.name }} — home" class="flex items-center" href="{{ routes.root_url }}">
+      {%- if is_transparent -%}
+        {%- if section.settings.logo_light != blank -%}
+          <img
+            src="{{ section.settings.logo_light | image_url: width: 240 }}"
+            alt="{{ shop.name }}"
+            class="h-6 w-auto md:h-7"
+            width="120"
+            height="28"
+          >
+        {%- else -%}
+          <img src="{{ 'logo-light.svg' | asset_url }}" alt="{{ shop.name }}" class="h-6 w-auto md:h-7">
+        {%- endif -%}
+      {%- else -%}
+        {%- if section.settings.logo_dark != blank -%}
+          <img
+            src="{{ section.settings.logo_dark | image_url: width: 240 }}"
+            alt="{{ shop.name }}"
+            class="h-6 w-auto md:h-7"
+            width="120"
+            height="28"
+          >
+        {%- else -%}
+          <img src="{{ 'logo-dark.svg' | asset_url }}" alt="{{ shop.name }}" class="h-6 w-auto md:h-7">
+        {%- endif -%}
+      {%- endif -%}
+    </a>
+
+    <nav class="hidden items-center gap-10 md:flex" aria-label="{{ 'general.nav.primary' | t }}">
+      {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+        {%- for link in section.settings.menu.links -%}
+          <a
+            href="{{ link.url }}"
+            class="text-[13px] tracking-[0.14em] uppercase {% if is_transparent %}text-paper{% else %}text-ink{% endif %} transition-opacity duration-500 hover:opacity-55{% if link.active %} opacity-55{% endif %}"
+            {% if link.active %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- link.title -}}
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign nav_class = 'text-[13px] tracking-[0.14em] uppercase transition-opacity duration-500 hover:opacity-55' -%}
+        {%- if is_transparent -%}
+          {%- assign nav_class = nav_class | append: ' text-paper' -%}
+        {%- else -%}
+          {%- assign nav_class = nav_class | append: ' text-ink' -%}
+        {%- endif -%}
+        <a href="{{ routes.collections_url }}/all" class="{{ nav_class }}">{{ 'general.nav.objects' | t }}</a>
+        <a href="{{ routes.collections_url }}" class="{{ nav_class }}">{{ 'general.nav.collections' | t }}</a>
+        <a href="{{ routes.root_url }}pages/studio" class="{{ nav_class }}">{{ 'general.nav.studio' | t }}</a>
+      {%- endif -%}
+    </nav>
+    <div class="flex items-center gap-6 md:gap-8">
+      <button
+        type="button"
+        data-basket-open
+        aria-label="{{ 'general.basket.title' | t }}"
+        class="group relative inline-flex items-center gap-2 {% if is_transparent %}text-paper{% else %}text-ink{% endif %} transition-opacity duration-500 hover:opacity-70"
+      >
+        {%- render 'icon-basket' -%}
+        <span class="tabular-nums text-[11px] tracking-[0.14em]" data-cart-count>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hidden fixed inset-0 z-40 bg-paper md:hidden" data-mobile-menu>
+    <div class="flex h-full flex-col px-6 py-6">
+      <div class="flex items-center justify-between">
+        <span class="eyebrow">{{ 'general.nav.menu' | t }}</span>
+        <button type="button" data-menu-close aria-label="{{ 'general.nav.close' | t }}">
+          {% render 'icon-close' %}
+        </button>
+      </div>
+      <nav class="mt-16 flex flex-col gap-8" aria-label="{{ 'general.nav.primary' | t }}">
+        {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+          {%- for link in section.settings.menu.links -%}
+            <a href="{{ link.url }}" class="display text-3xl text-ink">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.collections_url }}/all-objects" class="display text-3xl text-ink">
+            {{- 'general.nav.objects' | t -}}
+          </a>
+          <a href="{{ routes.collections_url }}" class="display text-3xl text-ink">
+            {{- 'general.nav.collections' | t -}}
+          </a>
+          <a href="{{ routes.root_url }}pages/studio" class="display text-3xl text-ink">
+            {{- 'general.nav.studio' | t -}}
+          </a>
+        {%- endif -%}
+      </nav>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Primary menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_index",
+      "label": "Transparent header on home",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_dark",
+      "label": "Dark logo (used on inner pages)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_light",
+      "label": "Light logo (used on home hero)"
+    }
+  ]
+}
+{% endschema %}

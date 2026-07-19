@@ -1,0 +1,61 @@
+<div
+  id="basket-drawer"
+  aria-hidden="true"
+  data-open="false"
+  class="fixed inset-0 z-[60] transition-opacity duration-500 pointer-events-none opacity-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto"
+>
+  <button aria-label="{{ 'general.basket.close' | t }}" data-basket-close class="absolute inset-0 bg-ink/25"></button>
+  <aside
+    role="dialog"
+    aria-label="{{ 'general.basket.title' | t }}"
+    class="absolute right-0 top-0 flex h-full w-full max-w-[520px] flex-col bg-paper shadow-2xl transition-transform duration-500 ease-out translate-x-full data-[open=true]:translate-x-0"
+    data-basket-panel
+  >
+    <header class="flex items-center justify-between border-b border-rule px-8 py-6">
+      <div>
+        <div class="eyebrow">{{ 'general.basket.title' | t }}</div>
+        <div class="display mt-1 text-2xl text-ink" data-basket-heading>
+          {%- if cart.item_count > 0 -%}
+            {{ 'general.basket.count' | t: count: cart.item_count }}
+          {%- else -%}
+            {{ 'general.basket.empty_heading' | t }}
+          {%- endif -%}
+        </div>
+      </div>
+      <button data-basket-close class="text-[12px] tracking-[0.22em] uppercase text-ink-quiet hover:text-ink">{{ 'general.basket.close' | t }}</button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto" data-basket-body>
+      {% render 'basket-drawer-items', cart: cart %}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <footer class="border-t border-rule px-8 py-6" data-basket-footer>
+        <div class="flex items-baseline justify-between">
+          <span class="eyebrow">{{ 'general.basket.subtotal' | t }}</span>
+          <span class="display text-2xl text-ink tabular-nums">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="mt-3 text-[11px] tracking-[0.18em] uppercase text-ink-quiet">{{ 'general.basket.shipping_calc' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button
+            type="submit"
+            name="checkout"
+            class="mt-6 w-full border border-ink bg-ink px-8 py-5 text-[12px] tracking-[0.24em] uppercase text-paper transition-opacity duration-500 hover:opacity-80"
+          >{{ 'general.basket.checkout' | t }}</button>
+        </form>
+      </footer>
+    {%- endif -%}
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Basket drawer",
+  "settings": []
+}
+{% endschema %}
+
+<style>
+  #basket-drawer[data-open="true"] { opacity: 1; pointer-events: auto; }
+  #basket-drawer[data-open="true"] [data-basket-panel] { translate: 0 0; }
+</style>

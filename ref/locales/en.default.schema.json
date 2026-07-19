@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "header": { "name": "Header" },
+    "footer": { "name": "Footer" },
+    "basket-drawer": { "name": "Basket drawer" },
+    "hero": { "name": "Hero" },
+    "gallery-editorial": { "name": "Editorial gallery" },
+    "philosophy": { "name": "Philosophy" },
+    "featured-collection": { "name": "Featured collection" },
+    "main-collection": { "name": "Collection" },
+    "collection-exhibition-hero": { "name": "Exhibition hero" },
+    "exhibition-intro": { "name": "Exhibition intro" },
+    "exhibition-pieces": { "name": "Exhibition pieces" },
+    "list-collections": { "name": "Collections list" },
+    "main-product": { "name": "Product" },
+    "product-recommendations": { "name": "Related products" },
+    "page-hero": { "name": "Page hero" },
+    "text-with-eyebrow": { "name": "Text sections" },
+    "newsletter-form": { "name": "Newsletter form" },
+    "main-page": { "name": "Page content" }
+  }
+}

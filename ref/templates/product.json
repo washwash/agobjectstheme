@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumb": true,
+        "footer_note": "Every object leaves the studio wrapped by hand. Delivery in Europe within two weeks; elsewhere on request."
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Elsewhere in the catalogue",
+        "limit": 3
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

@@ -1,0 +1,41 @@
+<section class="relative h-[100svh] w-full overflow-hidden bg-ink">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" width="2400" height="1600" class="absolute inset-0 h-full w-full object-cover">
+  {%- else -%}
+    <img src="{{ 'hero-texture.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1920" height="1280" class="absolute inset-0 h-full w-full object-cover">
+  {%- endif -%}
+  <div class="absolute inset-0 bg-paper/10" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-16 md:px-10 md:pb-24">
+    <div class="fade-in max-w-3xl">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="mb-8 text-[11px] tracking-[0.22em] uppercase text-paper/80">{{ section.settings.eyebrow }}</div>
+      {%- endif -%}
+      <h1 class="display text-paper text-[15vw] leading-[0.92] tracking-[-0.02em] md:text-[9.5vw] lg:text-[7.5rem]">
+        {{ section.settings.heading }}
+      </h1>
+      {%- if section.settings.body != blank -%}
+        <p class="mt-10 max-w-md text-[15px] leading-[1.7] text-paper/85">{{ section.settings.body }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+        <div class="mt-12">
+          <a href="{{ section.settings.cta_link }}" class="inline-block border-b border-paper/70 pb-2 text-[13px] tracking-[0.22em] uppercase text-paper transition-opacity duration-500 hover:opacity-70">{{ section.settings.cta_label }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ag.objects — Amsterdam, since 2021" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>Objects made<br><em>slowly.</em></p>" },
+    { "type": "textarea", "id": "body", "label": "Body text", "default": "Contemporary ceramic objects, hand-built in black and grey stoneware. Each piece is unique, considered and made in very small quantities." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Explore objects" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [ { "name": "Hero" } ]
+}
+{% endschema %}

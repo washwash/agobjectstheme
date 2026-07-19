@@ -1,0 +1,84 @@
+<section class="px-6 pt-40 md:px-10 md:pt-56">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="flex items-baseline justify-between text-[11px] tracking-[0.22em] uppercase text-ink-quiet">
+      <span>{{ collections.size }} collection{% if collections.size != 1 %}s{% endif %}</span>
+      <span>2024 — 2025</span>
+    </div>
+    <h1 class="mt-10 display text-[15vw] leading-[0.86] text-ink md:text-[12rem]">Collections<span class="italic text-ink-quiet">.</span></h1>
+  </div>
+</section>
+
+<section class="mt-24 px-6 md:mt-40 md:px-10">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-24 md:gap-x-16">
+      {%- for collection in collections -%}
+        {%- assign offset_row = forloop.index0 | modulo: 2 -%}
+        <article class="col-span-12 md:col-span-6{% if offset_row == 1 %} md:mt-40{% endif %}">
+          <a href="{{ collection.url }}" class="group block">
+            <div class="relative overflow-hidden">
+              {%- if collection.image != blank -%}
+                <img
+                  src="{{ collection.image | image_url: width: 1200 }}"
+                  srcset="{{ collection.image | image_url: width: 400 }} 400w, {{ collection.image | image_url: width: 600 }} 600w, {{ collection.image | image_url: width: 800 }} 800w, {{ collection.image | image_url: width: 1000 }} 1000w, {{ collection.image | image_url: width: 1200 }} 1200w, {{ collection.image | image_url: width: 1600 }} 1600w"
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  alt="{{ collection.title | escape }}"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]">
+              {%- endif -%}
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-10">
+                <div>
+                  <div class="text-[10px] tracking-[0.28em] uppercase text-pp.index | prepend: '0' | slice: -2, 2 }}</div>
+                  <div class="display mt-2 text-4xl leading-[0.95] text-paper md:text-6xl">{{ collection.title }}</div>
+                </div>
+                <div class="text-right text-[10px] tracking-[0.22em] uppercase text-paper/85">
+                  {%- if collection.metafields.custom.year != blank -%}{{ coar }}{%- endif -%}
+                  <div class="mt-1 tabular-nums">{{ collection.products_count | prepend: '0' | slice: -2, 2 }} objects</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-6">
+              {%- if collection.description != blank -%}
+                <p class="col-span-12 max-w-md text-[15px] leading-[1.75] te{ collection.description | strip_html | truncate: 220 }}</p>
+              {%- else -%}
+                <div class="col-span-12 md:col-span-9"></div>
+              {%- endif -%}
+              <div class="col-span-12 md:col-span-3 md:text-right">
+                <span class="link-underline text-[11px] tracking-[0.24em] uppercase text-ink">Enter →</span>
+              </div>
+            </div>
+
+            {%- if collection.products.size > 0 -%}
+              <ul class="mt-10 grid grid-cols-4 gap-3">
+                {%- for product in collection.products limit: 4 -%}
+                  <li>
+                    {%- if product.featured_image != blank -%}
+                      <img
+                        src="{{ product.featured_image | image_url: width: 400 }}"
+                        srcset="{{ product.featured_image | image_url: width: 150 }} 150w, {{ product.featured_image | image_url: width: 200 }} 200w, {{ product.featured_image | image_url: width: 300 }} 300w, {{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 600 }} 600w"
+                        sizes="(min-width: 1024px) 15vw, (min-width: 768px) 22vw, 25vw"
+                        alt="{{ product.title | escape }}"
+                        loading="lazy"
+                        class="w-full aspect-square object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100">
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<div class="h-24 md:h-40"></div>
+
+{% schema %}
+{
+  "name": "Collection List",
+  "settings": [],
+  "presets": [{ "name": "Collection List" }]
+}
+{% endschema %}

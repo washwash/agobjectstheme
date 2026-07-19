@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money, shop: shop.name }}</title>
+  <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+  {% render 'font-face' %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="min-h-screen bg-paper text-ink">
+  <main class="mx-auto max-w-2xl px-6 py-24 text-center">
+    <div class="eyebrow">{{ 'gift_cards.issued.subtext' | t: shop: shop.name }}</div>
+    <h1 class="display mt-6 text-5xl text-ink">{{ gift_card.initial_value | money }}</h1>
+    <div class="mt-12 tabular-nums text-3xl text-ink">{{ gift_card.code | format_code }}</div>
+    <p class="mt-6 text-[13px] text-ink-quiet">{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+  </main>
+</body>
+</html>

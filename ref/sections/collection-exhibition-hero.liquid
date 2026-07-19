@@ -1,0 +1,27 @@
+<section class="relative h-[86svh] w-full overflow-hidden bg-ink">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ collection.title | escape }}" class="absolute inset-0 h-full w-full object-cover" width="2400" height="1600">
+  {%- elsif collection.image != blank -%}
+    <img src="{{ collection.image | image_url: width: 2400 }}" alt="{{ collection.title | escape }}" class="absolute inset-0 h-full w-full object-cover" width="2400" height="1600">
+  {%- else -%}
+    <img src="{{ 'collection-hero.jpg' | asset_url }}" alt="{{ collection.title | escape }}" class="absolute inset-0 h-full w-full object-cover">
+  {%- endif -%}
+  <div class="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-16 md:px-10 md:pb-24">
+    <div class="text-[11px] tracking-[0.24em] uppercase text-paper/80">
+      {{ section.settings.eyebrow | default: collection.metafields.custom.number_label }}
+      {%- if section.settings.year_range != blank %} · {{ section.settings.year_range }}{%- endif -%}
+    </div>
+    <h1 class="display mt-6 text-paper text-[14vw] leading-[0.92] md:text-[9rem]">{{ collection.title }}</h1>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Exhibition hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image (falls back to collection image)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collection 01" },
+    { "type": "text", "id": "year_range", "label": "Year range", "default": "2024 — 2025" }
+  ]
+}
+{% endschema %}

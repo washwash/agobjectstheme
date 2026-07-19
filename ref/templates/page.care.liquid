@@ -1,0 +1,28 @@
+<section class="px-6 pt-40 pb-20 md:px-10 md:pt-56 md:pb-32">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="eyebrow">Info · Care</div>
+    <h1 class="display mt-6 text-6xl leading-[0.95] text-ink md:text-[8rem]">
+      Kept slowly,<br>
+      <em class="italic text-ink-quiet">used gently.</em>
+    </h1>
+    <p class="mt-12 max-w-2xl text-[15px] leading-[1.75] text-ink-muted md:mt-16">Hand-built stoneware is quietly durable. A few simple habits are enough to keep an object beautiful for a very long time.</p>
+  </div>
+</section>
+
+{%- assign care_items = 'First contact|Rinse each piece with warm water before its first use. Unglazed stoneware is slightly porous; a first rinse settles the surface and releases any residual studio dust.||Washing|Wash by hand with warm water and a soft cloth. Avoid abrasive sponges, scouring pads and citrus-based degreasers. Household soap is fine; strong dishwashing detergent will dry the clay body over time.||Not for the dishwasher|Please do not place these objects in a dishwasher. Prolonged heat cycles and salt-heavy detergents dull unglazed surfaces and weaken glaze edges. A hand wash is faster than it seems.||Water & flowers|Unglazed vessels can be used with water for short arrangements. Empty and dry them fully between uses. For long-term water contact, use a small glass insert to protect the interior.||Heat|The stoneware is fired above 1240 °C and tolerates warm liquids and ambient temperature changes. Avoid direct flame, sudden thermal shock (freezer to oven, boiling water into a cold cup) and microwave heating of pieces with iron-rich slips.||Oiling the unglazed foot|Every few months, wipe the unglazed foot and rim with a drop of food-safe mineral oil or beeswax. It nourishes the surface and helps the piece slide quietly across a table.' | split: '||' -%}
+
+<section class="px-6 md:px-10">
+  <div class="mx-auto max-w-[1600px]">
+    {%- for item in care_items -%}
+      {%- assign parts = item | split: '|' -%}
+      {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+      <div class="grid grid-cols-12 gap-6 border-t border-rule py-16 md:gap-10 md:py-24">
+        <div class="col-span-3 display text-3xl text-ink-quiet tabular-nums md:col-span-2 md:text-5xl">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+        <div class="col-span-9 md:col-span-8 md:col-start-4">
+          <h2 class="display text-2xl leading-[1.2] text-ink md:text-3xl">{{ parts[0] }}</h2>
+          <p class="mt-4 text-[15px] leading-[1.75] text-ink-muted">{{ parts[1] }}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>

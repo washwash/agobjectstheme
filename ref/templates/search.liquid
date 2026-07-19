@@ -1,0 +1,31 @@
+<section class="px-6 pt-40 pb-24 md:px-10 md:pt-56">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="eyebrow">{{ 'search.eyebrow' | t }}</div>
+    <h1 class="display mt-6 text-5xl leading-[0.95] text-ink md:text-7xl">{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="mt-12 max-w-2xl">
+      <div class="flex gap-4 border-b border-rule pb-3">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" class="flex-1 bg-transparent text-[15px] text-ink placeholder:text-ink-quiet focus:outline-none" required>
+        <button type="submit" class="text-[12px] tracking-[0.22em] uppercase text-ink hover:opacity-70">{{ 'search.submit' | t }}</button>
+      </div>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="mt-8 text-[13px] text-ink-quiet">{{ 'search.results_for' | t: terms: search.terms, count: search.results_count }}</p>
+      <ul class="mt-16 grid grid-cols-12 gap-x-6 gap-y-24 md:gap-x-10 md:gap-y-32">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            <li class="col-span-12 md:col-span-4">
+              {% render 'product-card', product: item %}
+            </li>
+          {%- else -%}
+            <li class="col-span-12 md:col-span-8">
+              <a href="{{ item.url }}" class="block border-b border-rule py-6">
+                <div class="display text-2xl text-ink">{{ item.title }}</div>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>

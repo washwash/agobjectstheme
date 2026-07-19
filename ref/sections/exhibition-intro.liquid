@@ -1,0 +1,22 @@
+<section class="px-6 py-28 md:px-10 md:py-40">
+  <div class="mx-auto grid max-w-[1600px] gap-10 md:grid-cols-12">
+    <div class="eyebrow md:col-span-3">{{ section.settings.eyebrow | default: 'Introduction' }}</div>
+    <p class="display text-3xl leading-[1.15] text-ink md:col-span-8 md:text-4xl">
+      {%- if section.settings.text != blank -%}
+        {{ section.settings.text }}
+      {%- else -%}
+        {{ collection.description | strip_html }}
+      {%- endif -%}
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Exhibition intro",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Introduction" },
+    { "type": "textarea", "id": "text", "label": "Intro text", "info": "Falls back to collection description" }
+  ]
+}
+{% endschema %}

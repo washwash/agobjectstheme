@@ -1,0 +1,25 @@
+<section class="mt-32 border-t border-rule px-6 py-24 md:px-10 md:mt-48 md:py-32">
+  <div class="mx-auto max-w-[1600px]">
+    <div class="eyebrow mb-12">{{ section.settings.heading | default: 'Elsewhere in the catalogue' }}</div>
+    {%- assign recs = recommendations.products | default: empty -%}
+    {%- if recs.size > 0 -%}
+      <ul class="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
+        {%- for rec in recs limit: section.settings.limit -%}
+          <li>
+            {% render 'product-card', product: rec, size: 'sm' %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Elsewhere in the catalogue" },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 2, "max": 6, "step": 1, "default": 3 }
+  ]
+}
+{% endschema %}

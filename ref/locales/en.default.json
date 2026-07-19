@@ -1,0 +1,96 @@
+{
+  "general": {
+    "tagline": "Contemporary ceramic objects, made slowly in Amsterdam",
+    "skip_to_content": "Skip to content",
+    "nav": {
+      "primary": "Primary",
+      "menu": "Menu",
+      "close": "Close",
+      "objects": "Objects",
+      "collections": "Collections",
+      "studio": "Studio"
+    },
+    "footer": {
+      "email_studio": "Email the studio"
+    },
+    "basket": {
+      "title": "Basket",
+      "aria_label": "Basket, {{ count }} items",
+      "empty_heading": "Empty",
+      "empty_body": "Your basket is quiet. Choose an object to begin.",
+      "browse_cta": "Browse objects",
+      "count": "{{ count }} object(s)",
+      "close": "Close",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "update": "Update",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "shipping_calc": "Shipping calculated at checkout"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "← Previous",
+      "next": "Next →"
+    },
+    "password": {
+      "label": "Password",
+      "submit": "Enter",
+      "body": "Opening soon."
+    }
+  },
+  "products": {
+    "buttons": {
+      "add_to_cart": "Add to basket",
+      "unavailable": "Not available online"
+    },
+    "availability": {
+      "available": "Available",
+      "sold": "Sold"
+    },
+    "price": {
+      "incl_vat": "Incl. VAT"
+    },
+    "details": {
+      "material": "Material",
+      "dimensions": "Dimensions",
+      "firing": "Firing",
+      "availability": "Availability"
+    },
+    "detail_caption": "Detail — unglazed foot and maker's stamp",
+    "shipping_note": "Shipping calculated at checkout"
+  },
+  "collections": {
+    "filter": {
+      "all": "All",
+      "clear": "Clear"
+    },
+    "object_singular": "object",
+    "object_plural": "objects",
+    "empty": "No objects match this filter yet.",
+    "debug_prefix": "collection",
+    "enter": "Enter →",
+    "list_empty": "No collections yet. Create a collection in Shopify admin and tag it as an exhibition."
+  },
+  "newsletter": {
+    "success": "Thank you. Please check your inbox to confirm your address."
+  },
+  "search": {
+    "eyebrow": "Search",
+    "title": "Search the studio.",
+    "placeholder": "Search objects, collections, notes…",
+    "submit": "Search",
+    "results_for": "{{ count }} results for \"{{ terms }}\""
+  },
+  "404": {
+    "eyebrow": "Not here",
+    "title": "This page has drifted away.",
+    "body": "The address may have changed, or the object has already found a home. Return to the studio.",
+    "cta": "Return to the studio"
+  },
+  "password": {
+    "eyebrow": "Coming soon"
+  }
+}

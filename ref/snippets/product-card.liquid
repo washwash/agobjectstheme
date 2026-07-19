@@ -1,0 +1,55 @@
+{%- comment -%}
+  Params:
+    product        (required)
+    size           'sm' | 'md' | 'lg'  (default: 'md')
+    aspect         '4/5' | '5/4'       (default: '4/5')
+    show_price     boolean             (default: false)
+{%- endcomment -%}
+{%- assign size = size | default: 'md' -%}
+{%- assign aspect = aspect | default: '4/5' -%}
+{%- assign show_price = show_price | default: false -%}
+
+{%- if size == 'lg' -%}{%- assign title_class = 'display mt-2 block leading-[1.1] text-ink text-2xl md:text-3xl' -%}
+{%- elsif size == 'sm' -%}{%- assign title_class = 'display mt-2 block leading-[1.15] text-ink text-xl' -%}
+{%- else -%}{%- assign title_class = 'display mt-2 block leading-[1.1] text-ink text-2xl md:text-3xl' -%}
+{%- endif -%}
+
+<article class="group relative">
+  <a href="{{ product.url }}" class="block overflow-hidden">
+    {%- if product.featured_media != blank -%}
+      <img
+        src="{{ product.featured_media | image_url: width: 1200 }}"
+        alt="{{ product.featured_media.alt | default: product.title | escape }}"
+        loading="lazy"
+        class="w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.02]"
+        style="aspect-ratio: {{ aspect }}; object-fit: cover;"
+        width="1200"
+        height="{% if aspect == '5/4' %}960{% else %}1500{% endif %}"
+      >
+    {%- endif -%}
+  </a>
+  <div class="mt-5 flex items-baseline justify-between gap-4">
+    <div class="min-w-0">
+      {%- assign number = product.metafields.custom.number -%}
+      {%- assign year = product.metafields.custom.year -%}
+      {%- if number != blank or year != blank -%}
+        <div class="text-[11px] tracking-[0.2em] uppercase text-ink-quiet">
+          {%- if number != blank -%}N° {{ number }}{%- endif -%}
+          {%- if number != blank and year != blank %} · {% endif -%}
+          {%- if year != blank -%}{{ year }}{%- endif -%}
+        </div>
+      {%- endif -%}
+      <a href="{{ product.url }}" class="{{ title_class }}">{{ product.title }}</a>
+    </div>
+    <div class="shrink-0 text-[11px] tracking-[0.18em] uppercase text-ink-quiet">
+      {%- if product.available -%}
+        {{ 'products.availability.available' | t }}
+      {%- else -%}
+        {{ 'products.availability.sold' | t }}
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if show_price and product.price > 0 -%}
+    <div class="mt-3 text-[13px] tabular-nums text-ink-muted">{{ product.price | money }}</div>
+  {%- endif -%}
+</article>
